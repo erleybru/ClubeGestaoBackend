@@ -1,0 +1,80 @@
+spring:
+  application:
+    name: gestaoclubes
+
+  # Configuração do Banco de Dados H2 (DEV)
+  datasource:
+    url: jdbc:h2:mem:gestaoclubes
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # JPA/Hibernate
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # H2 Console
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # Configuração de E-mail
+  mail:
+    host: smtp.mailtrap.io
+    port: 2525
+    username: seu_username
+    password: sua_senha
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+# Configurações de Segurança JWT
+security:
+  jwt:
+    secret-key: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+    expiration-time: 86400000 # 24 horas em milissegundos
+
+# Configurações de Reset de Senha
+app:
+  password-reset:
+    token-expiration-minutes: 3
+    frontend-url: http://localhost:3000
+
+# Logging
+logging:
+  level:
+    br.eti.erley.gestaoclubes: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+
+# SpringDoc OpenAPI
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+# Server
+server:
+  address: 0.0.0.0
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: never
